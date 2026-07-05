@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VicAyShop - Propulsez votre commerce à Brazzaville</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+       EN-TÊTE / NAVIGATION
+       ========================================== -->
+    <header role="banner">
+        <div class="container header-inner">
+            <a href="#" class="logo">VicAy<span>Shop</span></a>
+            <nav role="navigation" aria-label="Navigation principale">
+                <ul>
+                    <li><a href="#features">Fonctionnalités</a></li>
+                    <li><a href="#testimonials">Avis</a></li>
+                    <li><a href="#pricing">Tarifs</a></li>
+                    <li><a href="#cta" class="btn-nav">Essai Gratuit</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+           1. HERO SECTION
+           ========================================== -->
+        <section class="hero" id="hero">
+            <div class="container hero-inner">
+                <div class="hero-content">
+                    <h1>Gérez vos ventes et vos stocks en un clic avec <span>VicAyShop</span></h1>
+                    <p>La solution numérique tout-en-un conçue spécifiquement pour les boutiques, grossistes et startups à Brazzaville. Suivez vos performances en temps réel, optimisez vos stocks et boostez votre chiffre d'affaires.</p>
+                    <div class="hero-actions">
+                        <a href="#cta" class="btn btn-primary">Démarrer mon essai gratuit</a>
+                        <a href="#features" class="btn btn-secondary">Découvrir les fonctionnalités</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" 
+                         alt="Tableau de bord de l'application VicAyShop affiché sur une tablette dans un commerce moderne">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           2. SECTION FONCTIONNALITÉS (3 Colonnes)
+           ========================================== -->
+        <section class="features" id="features">
+            <div class="container">
+                <h2 class="section-title">Pourquoi choisir VicAyShop ?</h2>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📦</div>
+                        <h3>Gestion de Stock Intuitive</h3>
+                        <p>Soyez alerté en temps réel dès qu'un produit est en rupture de stock. Fini les pertes et les erreurs de calcul.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">📊</div>
+                        <h3>Rapports de Ventes</h3>
+                        <p>Visualisez vos bénéfices journaliers, hebdomadaires et mensuels grâce à des graphiques clairs et automatisés.</p>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">🔌</div>
+                        <h3>Mode Hors-ligne</h3>
+                        <p>Pas d'internet au marché ? Aucun problème. VicAyShop synchronise vos données dès que le réseau revient.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           3. SECTION TESTIMONIALS (Avis clients)
+           ========================================== -->
+        <section class="testimonials" id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Ils propulsent leur business avec nous</h2>
+                <div class="testimonials-container">
+                    <blockquote class="testimonial-box">
+                        <p class="testimonial-text">"Depuis que j'utilise VicAyShop dans ma boutique à Poto-Poto, je contrôle mes bénéfices sans me déplacer. C'est une révolution pour les commerçants !"</p>
+                        <cite class="testimonial-author">Merveille N. — Gérante de prêt-à-porter</cite>
+                    </blockquote>
+                    <blockquote class="testimonial-box">
+                        <p class="testimonial-text">"L'outil idéal pour gérer mes trois dépôts à Bacongo. L'application est simple et mes employés l'ont maîtrisée en une seule journée."</p>
+                        <cite class="testimonial-author">Dieudonné M. — Grossiste en alimentation</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           4. SECTION PRICING (3 Plans comparés)
+           ========================================== -->
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <h2 class="section-title">Des tarifs clairs et adaptés à votre taille</h2>
+                <div class="pricing-grid">
+                    <!-- Plan 1 -->
+                    <div class="price-card">
+                        <h3>Starter</h3>
+                        <div class="price">15 000 FCFA<span>/mois</span></div>
+                        <p class="price-desc">Idéal pour les petites boutiques et étals indépendants.</p>
+                        <ul>
+                            <li>1 utilisateur unique</li>
+                            <li>Gestion jusqu'à 100 produits</li>
+                            <li>Rapports de ventes basiques</li>
+                            <li>Support par WhatsApp</li>
+                        </ul>
+                        <a href="#cta" class="btn btn-secondary">Choisir Starter</a>
+                    </div>
+                    <!-- Plan 2 (Populaire / Mis en avant avec :nth-child) -->
+                    <div class="price-card featured-plan">
+                        <div class="badge">Recommandé</div>
+                        <h3>Business</h3>
+                        <div class="price">35 000 FCFA<span>/mois</span></div>
+                        <p class="price-desc">Parfait pour les magasins en pleine croissance.</p>
+                        <ul>
+                            <li>3 utilisateurs inclus</li>
+                            <li>Produits illimités</li>
+                            <li>Mode hors-ligne complet</li>
+                            <li>Statistiques avancées</li>
+                            <li>Alerte rupture de stock SMS</li>
+                        </ul>
+                        <a href="#cta" class="btn btn-primary">Choisir Business</a>
+                    </div>
+                    <!-- Plan 3 -->
+                    <div class="price-card">
+                        <h3>Entreprise</h3>
+                        <div class="price">75 000 FCFA<span>/mois</span></div>
+                        <p class="price-desc">Pour les réseaux de boutiques et grossistes.</p>
+                        <ul>
+                            <li>Utilisateurs illimités</li>
+                            <li>Multi-boutiques synchronisées</li>
+                            <li>Intégration d'imprimantes tickets</li>
+                            <li>Gestionnaire de compte dédié</li>
+                        </ul>
+                        <a href="#cta" class="btn btn-secondary">Choisir Entreprise</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+           5. SECTION CTA (Appel à l'action)
+           ========================================== -->
+        <section class="cta" id="cta">
+            <div class="container cta-inner">
+                <h2>Prêt à numériser votre commerce dès aujourd'hui ?</h2>
+                <p>Inscrivez-vous en moins de 2 minutes et profitez de 14 jours d'essai gratuits. Sans engagement.</p>
+                <form class="cta-form" action="#" method="POST" aria-label="Formulaire d'inscription à l'essai gratuit">
+                    <div class="form-group">
+                        <label for="email" class="sr-only">Votre adresse e-mail</label>
+                        <input type="email" id="email" name="email" placeholder="Entrez votre adresse e-mail" required>
+                    </div>
+                    <button type="submit" class="btn btn-accent">Créer mon compte</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+       6. FOOTER
+       ========================================== -->
+    <footer role="contentinfo" class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a href="#" class="logo">VicAy<span>Shop</span></a>
+                <p>Développé par VicAy Entreprise. Propulsons ensemble l'économie numérique locale.</p>
+            </div>
+            <div class="footer-links">
+                <p class="footer-heading">Légal</p>
+                <ul>
+                    <li><a href="#">Mentions légales</a></li>
+                    <li><a href="#">Politique de confidentialité</a></li>
+                    <li><a href="#">Akieni Cohorte 2026</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VicAyShop. Tous droits réservés. Fait avec passion à Brazzaville.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

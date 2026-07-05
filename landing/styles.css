@@ -1,0 +1,515 @@
+/* ==========================================================================
+   1. VARIABLES & THÈME (Conforme critères Akieni)
+   ========================================================================== */
+:root {
+    /* Palette de couleurs contrastée et accessible */
+    --primary-color: #0b3c5d;       /* Bleu Tech profond */
+    --secondary-color: #328cc1;     /* Bleu vibrant */
+    --accent-color: #d9534f;        /* Rouge/Orange dynamique pour CTA */
+    --dark-neutral: #1d2731;        /* Fond sombre et texte principal */
+    --light-neutral: #f9fbfd;       /* Fond clair général */
+    --white: #ffffff;
+    --gray-text: #555555;
+    --border-color: #e2e8f0;
+
+    /* Typographie */
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Espacements standardisés (Multiples de 8) */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 32px;
+    --space-lg: 64px;
+    --space-xl: 96px;
+
+    /* Effets de bord */
+    --radius: 8px;
+    --shadow: 0 10px 30px rgba(11, 60, 93, 0.08);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==========================================================================
+   2. RESET CSS PERSONNALISÉ & BOX MODEL
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--dark-neutral);
+    background-color: var(--light-neutral);
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+button, input {
+    font-family: inherit;
+    font-size: 1rem;
+    border: none;
+    outline: none;
+}
+
+/* Accessibilité : Masquer un label proprement mais le laisser lisible pour les lecteurs d'écran */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* ==========================================================================
+   3. STRUCTURE ET COMPOSANTS REUTILISABLES
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-sm);
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.25rem;
+    color: var(--primary-color);
+    margin-bottom: var(--space-lg);
+    position: relative;
+}
+
+/* Sélecteur Combinateur Temporel (+) : Soulignement esthétique après chaque titre de section */
+.section-title + div, .section-title + blockquote {
+    margin-top: var(--space-sm);
+}
+
+/* Boutons */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    font-weight: 600;
+    border-radius: var(--radius);
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-accent {
+    background-color: var(--accent-color);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(217, 83, 79, 0.4);
+}
+
+.btn-accent:hover {
+    background-color: #c9302c;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   4. EN-TÊTE / NAVIGATION (Mise en page classique Box Model / Table / Inline-Block)
+   ========================================================================== */
+header {
+    background-color: var(--white);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-inner {
+    padding: var(--space-sm) 0;
+    overflow: hidden; /* Clearfix basique pour les éléments flottants */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    float: left;
+    margin-top: 5px;
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+/* Sélecteur de descendant direct (>) */
+nav > ul {
+    float: right;
+}
+
+nav ul li {
+    display: inline-block;
+    margin-left: var(--space-md);
+}
+
+nav ul li a {
+    color: var(--gray-text);
+    font-weight: 500;
+    display: block;
+    padding: 8px 0;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+nav ul li a.btn-nav {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 8px 16px;
+    border-radius: var(--radius);
+}
+
+/* ==========================================================================
+   5. STYLISATION DES SECTIONS
+   ========================================================================== */
+
+/* --- 5.1 Hero Section --- */
+.hero {
+    background: linear-gradient(135deg, #ffffff 0%, #edf4f9 100%);
+    padding: var(--space-xl) 0;
+    overflow: hidden;
+}
+
+.hero-inner {
+    display: table; /* Layout robuste pré-flexbox pour simuler les deux colonnes */
+    width: 100%;
+}
+
+.hero-content, .hero-image {
+    display: table-cell;
+    vertical-align: middle;
+    width: 50%;
+}
+
+/* Sélecteur Combinateur d'Enfant direct (>) et Pseudo-classe pour cibler le span du titre */
+.hero-content > h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    color: var(--dark-neutral);
+    margin-bottom: var(--space-sm);
+}
+
+.hero-content > h1 > span {
+    color: var(--primary-color);
+}
+
+.hero-content p {
+    font-size: 1.125rem;
+    color: var(--gray-text);
+    margin-bottom: var(--space-md);
+    padding-right: var(--space-md);
+}
+
+.hero-actions .btn {
+    margin-right: var(--space-sm);
+}
+
+.hero-image img {
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    width: 100%;
+}
+
+/* --- 5.2 Section Fonctionnalités (3 colonnes) --- */
+.features {
+    padding: var(--space-xl) 0;
+    background-color: var(--white);
+}
+
+.features-grid {
+    text-align: center;
+}
+
+/* Division de l'espace par 3 grâce au Box Model calculé */
+.feature-card {
+    display: inline-block;
+    width: 31%;
+    margin: 0 1%;
+    vertical-align: top;
+    padding: var(--space-md);
+    background-color: var(--light-neutral);
+    border-radius: var(--radius);
+    transition: var(--transition);
+    text-align: left;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+}
+
+.feature-card h3 {
+    margin-bottom: var(--space-xs);
+    color: var(--primary-color);
+}
+
+/* --- 5.3 Section Témoignages (Avis Clients) --- */
+.testimonials {
+    padding: var(--space-xl) 0;
+    background: var(--light-neutral);
+}
+
+.testimonials-container {
+    text-align: center;
+}
+
+.testimonial-box {
+    display: inline-block;
+    width: 45%;
+    margin: 0 2%;
+    background-color: var(--white);
+    padding: var(--space-md);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: left;
+    border-left: 5px solid var(--secondary-color);
+}
+
+/* Combinateur Général Frère (~) pour cibler l'auteur qui suit le texte */
+.testimonial-text {
+    font-style: italic;
+    color: var(--gray-text);
+    margin-bottom: var(--space-sm);
+}
+
+.testimonial-text ~ .testimonial-author {
+    display: block;
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--primary-color);
+}
+
+/* --- 5.4 Section Tarifs (3 plans comparés) --- */
+.pricing {
+    padding: var(--space-xl) 0;
+    background-color: var(--white);
+}
+
+.pricing-grid {
+    text-align: center;
+}
+
+.price-card {
+    display: inline-block;
+    width: 30%;
+    margin: 0 1.5%;
+    padding: var(--space-md);
+    background-color: var(--light-neutral);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    vertical-align: top;
+    position: relative;
+    text-align: left;
+    transition: var(--transition);
+}
+
+/* Maîtrise des Pseudo-classes structurales pour cibler le plan du milieu (le 2e enfant) */
+.pricing-grid > .price-card:nth-child(2) {
+    background-color: var(--white);
+    border: 2px solid var(--primary-color);
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+}
+
+.price-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: var(--space-sm);
+}
+
+.price span {
+    font-size: 1rem;
+    color: var(--gray-text);
+}
+
+.price-desc {
+    font-size: 0.9rem;
+    color: var(--gray-text);
+    margin-bottom: var(--space-md);
+}
+
+.price-card ul {
+    margin-bottom: var(--space-md);
+}
+
+/* Pseudo-classe :first-of-type appliquée sur les éléments de liste pour accentuer le premier livrable */
+.price-card ul li:first-of-type {
+    font-weight: 600;
+}
+
+.price-card ul li {
+    padding: var(--space-xs) 0;
+    border-bottom: 1px dashed var(--border-color);
+    font-size: 0.95rem;
+}
+
+.price-card .btn {
+    display: block;
+    margin-top: var(--space-sm);
+}
+
+/* Badge de mise en avant */
+.badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--accent-color);
+    color: var(--white);
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+/* --- 5.5 Section CTA (Appel à l'action) --- */
+.cta {
+    padding: var(--space-xl) 0;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+}
+
+.cta-inner h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.cta-inner p {
+    font-size: 1.2rem;
+    margin-bottom: var(--space-md);
+    opacity: 0.9;
+}
+
+.cta-form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.form-group {
+    display: inline-block;
+    width: 65%;
+}
+
+.cta-form input[type="email"] {
+    width: 100%;
+    padding: 14px var(--space-sm);
+    border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.cta-form button {
+    width: 33%;
+    padding: 14px 0;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    vertical-align: top;
+    cursor: pointer;
+}
+
+/* --- 5.6 Footer --- */
+.footer {
+    background-color: var(--dark-neutral);
+    color: #a0aec0;
+    padding: var(--space-lg) 0 var(--space-sm) 0;
+}
+
+.footer-inner {
+    overflow: hidden;
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid #2d3748;
+}
+
+.footer-brand {
+    float: left;
+    width: 50%;
+}
+
+.footer-brand .logo {
+    color: var(--white);
+    float: none;
+    display: block;
+    margin-bottom: var(--space-xs);
+}
+
+.footer-links {
+    float: right;
+    width: 30%;
+    text-align: right;
+}
+
+.footer-heading {
+    color: var(--white);
+    font-weight: bold;
+    margin-bottom: var(--space-xs);
+}
+
+.footer-links ul li {
+    margin-bottom: var(--space-xs);
+}
+
+.footer-links ul li a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--space-sm);
+    font-size: 0.85rem;
+}
